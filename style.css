@@ -135,7 +135,7 @@ label {
   gap: 0.8rem;
 }
 
-select, input[type="text"], input[type="email"], input[type="date"], textarea, button {
+select, input[type="text"], input[type="email"], input[type="date"], input[type="number"], textarea, button {
   width: 100%;
   padding: 0.8rem;
   border-radius: 8px;
@@ -237,6 +237,7 @@ select:focus, input:focus, textarea:focus {
   font-size: 0.9rem;
   margin-left: 0.5rem;
   margin-top: 0.4rem;
+  transition: all 0.2s;
 }
 
 .related-tools a:hover {

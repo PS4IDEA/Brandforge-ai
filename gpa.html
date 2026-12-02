@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة المعدل الدراسي والجامعي - احسب معدلك الفصلي والتراكمي</title>
+  <meta name="description" content="أداة مجانية لحساب المعدل الدراسي المئوي والمعدل الجامعي التراكمي (من 4 أو 5) بسهولة وسرعة مع معرفة التقدير العام.">
+  <meta name="keywords" content="حساب المعدل, حاسبة المعدل الدراسي, حساب المعدل الجامعي, حساب المعدل التراكمي, حاسبة المعدل المئوي">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>حاسبة المعدل الدراسي والجامعي</h1>
+  <p>احسب معدلك الفصلي المئوي أو التراكمي بسهولة مع معرفة التقدير العام فوراً</p>
+</header>
+
+<nav>
+  <a href="index.html">حاسبة العمر</a>
+  <a href="date-diff.html">الفرق بين تاريخين</a>
+  <a href="gpa.html" class="active">حاسبة المعدل</a>
+  <a href="word-counter.html">عدّاد الكلمات</a>
+  <a href="bmi.html">حاسبة BMI</a>
+  <a href="about.html">من نحن</a>
+  <a href="privacy.html">سياسة الخصوصية</a>
+  <a href="terms.html">شروط الاستخدام</a>
+  <a href="contact.html">اتصل بنا</a>
+</nav>
+
+<div class="container">
+
+  <main class="card-box">
+    <div id="subjectsList">
+      <div class="date-inputs" style="margin-bottom: 0.8rem;">
+        <input type="text" placeholder="اسم المادة (اختياري)" class="sub-name">
+        <input type="number" placeholder="الدرجة (من 100)" class="sub-grade" min="0" max="100" step="0.1">
+        <input type="number" placeholder="الوزن / الساعات (1)" class="sub-weight" value="1" min="0.5" step="0.5">
+      </div>
+      <div class="date-inputs" style="margin-bottom: 0.8rem;">
+        <input type="text" placeholder="اسم المادة (اختياري)" class="sub-name">
+        <input type="number" placeholder="الدرجة (من 100)" class="sub-grade" min="0" max="100" step="0.1">
+        <input type="number" placeholder="الوزن / الساعات (1)" class="sub-weight" value="1" min="0.5" step="0.5">
+      </div>
+      <div class="date-inputs" style="margin-bottom: 0.8rem;">
+        <input type="text" placeholder="اسم المادة (اختياري)" class="sub-name">
+        <input type="number" placeholder="الدرجة (من 100)" class="sub-grade" min="0" max="100" step="0.1">
+        <input type="number" placeholder="الوزن / الساعات (1)" class="sub-weight" value="1" min="0.5" step="0.5">
+      </div>
+      <div class="date-inputs" style="margin-bottom: 0.8rem;">
+        <input type="text" placeholder="اسم المادة (اختياري)" class="sub-name">
+        <input type="number" placeholder="الدرجة (من 100)" class="sub-grade" min="0" max="100" step="0.1">
+        <input type="number" placeholder="الوزن / الساعات (1)" class="sub-weight" value="1" min="0.5" step="0.5">
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem;">
+      <button type="button" onclick="addSubjectRow()" style="background: #e2e8f0; color: #1e293b; font-weight: 700; cursor: pointer;">+ إضافة مادة أخرى</button>
+      <button type="button" class="btn-primary" style="margin-top: 0;" onclick="calculateGPA()">احسب المعدل الآن</button>
+    </div>
+
+    <div class="results" id="gpaResultsBox">
+      <div class="main-age">
+        <span>معدلك الدراسي المئوي هو:</span>
+        <h2 id="gpaPercentText">--</h2>
+        <p id="gpaRatingText" style="color: #475569; font-weight: 700;"></p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span>المعدل المكافئ (من 4.0)</span>
+          <strong id="gpa4Text">--</strong>
+        </div>
+        <div class="stat-box">
+          <span>المعدل المكافئ (من 5.0)</span>
+          <strong id="gpa5Text">--</strong>
+        </div>
+        <div class="stat-box">
+          <span>عدد المواد المحتسبة</span>
+          <strong id="subjectsCountText">--</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="related-tools">
+    <h3>أدوات ذات صلة قد تهمك:</h3>
+    <a href="word-counter.html">عدّاد الكلمات والأحرف</a>
+    <a href="index.html">حاسبة العمر الدقيق</a>
+    <a href="date-diff.html">حاسبة الفرق بين تاريخين</a>
+  </div>
+
+  <article class="card-box">
+    <h2>كيف يتم حساب المعدل الدراسي الموزون؟</h2>
+    <p>
+      تعتمد <strong>حاسبة المعدل الدراسي</strong> على المتوسط المرجح (الموزون)؛ حيث تُضرب درجة كل مادة في عدد ساعاتها المعتمدة أو وزنها النسبي، ثم يُقسم مجموع النقاط الكلي على إجمالي عدد الساعات أو الأوزان. إذا كانت جميع المواد متساوية في الوزن، اترك خانة الوزن بقيمتها الافتراضية (1) ليتم حساب المتوسط الحسابي المباشر.
+    </p>
+
+    <h2>طريقة استخدام حاسبة المعدل</h2>
+    <ol>
+      <li>أدخل درجة كل مادة من 100 في الحقل الأوسط.</li>
+      <li>حدد عدد الساعات المعتمدة أو وزن المادة في الحقل الثالث (أو اتركه 1 للمواد المتساوية).</li>
+      <li>اضغط على زر <strong>"إضافة مادة أخرى"</strong> إذا أردت إضافة المزيد من المواد، ثم اضغط على <strong>"احسب المعدل الآن"</strong>.</li>
+    </ol>
+
+    <h2>أسئلة شائعة حول المعدل الدراسي</h2>
+    <div class="faq-item">
+      <h3>ما الفرق بين المعدل الفصلي والمعدل التراكمي؟</h3>
+      <p>المعدل الفصلي يعكس أداء الطالب في فصل دراسي واحد فقط، بينما يجمع المعدل التراكمي نتائج جميع الفصول الدراسية التي أتمها الطالب مقسومة على إجمالي الساعات المعتمدة.</p>
+    </div>
+    <div class="faq-item">
+      <h3>كيف أرفع معدلي الدراسي في الفصل القادم؟</h3>
+      <p>ركّز على المواد ذات الساعات المعتمدة أو الأوزان الأعلى لأن تأثيرها في رفع المعدل التراكمي يكون أكبر من المواد ذات الوزن المنخفض.</p>
+    </div>
+  </article>
+
+</div>
+
+<footer>
+  <p>جميع الحقوق محفوظة &copy; 2026 - موقع الأدوات والحاسبات الذكية</p>
+  <p style="margin-top: 0.5rem;">
+    <a href="index.html">حاسبة العمر</a> |
+    <a href="date-diff.html">الفرق بين تاريخين</a> |
+    <a href="gpa.html">حاسبة المعدل</a> |
+    <a href="word-counter.html">عدّاد الكلمات</a> |
+    <a href="bmi.html">حاسبة BMI</a> |
+    <a href="about.html">من نحن</a> |
+    <a href="privacy.html">سياسة الخصوصية</a> |
+    <a href="terms.html">شروط الاستخدام</a> |
+    <a href="contact.html">اتصل بنا</a>
+  </p>
+</footer>
+
+<script>
+  function addSubjectRow() {
+    const container = document.getElementById('subjectsList');
+    const row = document.createElement('div');
+    row.className = 'date-inputs';
+    row.style.marginBottom = '0.8rem';
+    row.innerHTML = `
+      <input type="text" placeholder="اسم المادة (اختياري)" class="sub-name">
+      <input type="number" placeholder="الدرجة (من 100)" class="sub-grade" min="0" max="100" step="0.1">
+      <input type="number" placeholder="الوزن / الساعات (1)" class="sub-weight" value="1" min="0.5" step="0.5">
+    `;
+    container.appendChild(row);
+  }
+
+  function calculateGPA() {
+    const grades = document.querySelectorAll('.sub-grade');
+    const weights = document.querySelectorAll('.sub-weight');
+
+    let totalWeightedScore = 0;
+    let totalWeight = 0;
+    let count = 0;
+
+    for (let i = 0; i < grades.length; i++) {
+      const g = parseFloat(grades[i].value);
+      const w = parseFloat(weights[i].value) || 1;
+
+      if (!isNaN(g)) {
+        if (g < 0 || g > 100) {
+          alert('يرجى إدخال درجات صحيحة بين 0 و 100.');
+          return;
+        }
+        totalWeightedScore += g * w;
+        totalWeight += w;
+        count++;
+      }
+    }
+
+    if (count === 0) {
+      alert('يرجى إدخال درجة مادة واحدة على الأقل.');
+      return;
+    }
+
+    const avg = totalWeightedScore / totalWeight;
+    const gpa4 = (avg / 100) * 4;
+    const gpa5 = (avg / 100) * 5;
+
+    let rating = 'راسب';
+    if (avg >= 90) rating = 'ممتاز';
+    else if (avg >= 80) rating = 'جيد جداً';
+    else if (avg >= 70) rating = 'جيد';
+    else if (avg >= 60) rating = 'مقبول';
+
+    document.getElementById('gpaPercentText').textContent = avg.toFixed(2) + '%';
+    document.getElementById('gpaRatingText').textContent = 'التقدير العام: ' + rating;
+    document.getElementById('gpa4Text').textContent = gpa4.toFixed(2) + ' / 4.00';
+    document.getElementById('gpa5Text').textContent = gpa5.toFixed(2) + ' / 5.00';
+    document.getElementById('subjectsCountText').textContent = count + ' مواد';
+
+    document.getElementById('gpaResultsBox').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>

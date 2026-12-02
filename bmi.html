@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة مؤشر كتلة الجسم (BMI) والوزن المثالي - احسب وزنك الصحي</title>
+  <meta name="description" content="احسب مؤشر كتلة الجسم (BMI) ونطاق الوزن المثالي المناسب لطولك بدقة وسهولة مع معرفة تصنيف الوزن الصحي.">
+  <meta name="keywords" content="حاسبة BMI, مؤشر كتلة الجسم, حساب الوزن المثالي, حاسبة الوزن والطول, الوزن الصحي">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>حاسبة مؤشر كتلة الجسم (BMI) والوزن المثالي</h1>
+  <p>اعرف مؤشر كتلة جسمك ونطاق الوزن المثالي المناسب لطولك في ثوانٍ</p>
+</header>
+
+<nav>
+  <a href="index.html">حاسبة العمر</a>
+  <a href="date-diff.html">الفرق بين تاريخين</a>
+  <a href="gpa.html">حاسبة المعدل</a>
+  <a href="word-counter.html">عدّاد الكلمات</a>
+  <a href="bmi.html" class="active">حاسبة BMI</a>
+  <a href="about.html">من نحن</a>
+  <a href="privacy.html">سياسة الخصوصية</a>
+  <a href="terms.html">شروط الاستخدام</a>
+  <a href="contact.html">اتصل بنا</a>
+</nav>
+
+<div class="container">
+
+  <main class="card-box">
+    <div class="form-group">
+      <label for="weightInput">الوزن (بالكيلوغرام - كجم):</label>
+      <input type="number" id="weightInput" placeholder="مثال: 72" min="20" max="300" step="0.1">
+    </div>
+
+    <div class="form-group">
+      <label for="heightInput">الطول (بالسنتيمتر - سم):</label>
+      <input type="number" id="heightInput" placeholder="مثال: 175" min="80" max="250" step="0.5">
+    </div>
+
+    <button class="btn-primary" onclick="calculateBMI()">احسب مؤشر كتلة الجسم</button>
+
+    <div class="results" id="bmiResultsBox">
+      <div class="main-age">
+        <span>مؤشر كتلة الجسم (BMI) الخاص بك هو:</span>
+        <h2 id="bmiValueText">--</h2>
+        <p id="bmiCategoryText" style="font-weight: 700; font-size: 1rem;"></p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span>نطاق الوزن المثالي لطولك</span>
+          <strong id="idealWeightRange">--</strong>
+        </div>
+        <div class="stat-box">
+          <span>الفرق عن الحد الصحي</span>
+          <strong id="weightDiffText">--</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="related-tools">
+    <h3>أدوات ذات صلة قد تهمك:</h3>
+    <a href="index.html">حاسبة العمر الدقيق</a>
+    <a href="gpa.html">حاسبة المعدل الدراسي</a>
+    <a href="word-counter.html">عدّاد الكلمات والأحرف</a>
+  </div>
+
+  <article class="card-box">
+    <h2>ما هو مؤشر كتلة الجسم (BMI)؟</h2>
+    <p>
+      <strong>مؤشر كتلة الجسم (Body Mass Index)</strong> هو مقياس عالمي معتمد لتقييم العلاقة بين وزن الجسم وطوله لدى البالغين، ويُستخدم كمؤشر أولي سريع لمعرفة ما إذا كان الوزن يقع ضمن النطاق الصحي أو يعاني من النحافة أو زيادة الوزن.
+    </p>
+
+    <h2>معادلة حساب مؤشر كتلة الجسم</h2>
+    <p>
+      يُحسب المؤشر بقسمة الوزن بالكيلوغرام على مربع الطول بالمتر:
+      <br><strong>BMI = الوزن (كجم) ÷ [الطول (م) × الطول (م)]</strong>
+    </p>
+
+    <h2>تصنيفات مؤشر كتلة الجسم للبالغين</h2>
+    <ul>
+      <li><strong>أقل من 18.5:</strong> نقص في الوزن (نحافة).</li>
+      <li><strong>من 18.5 إلى 24.9:</strong> وزن طبيعي وصحي.</li>
+      <li><strong>من 25.0 إلى 29.9:</strong> زيادة في الوزن.</li>
+      <li><strong>30.0 فأكثر:</strong> سمنة (يُنصح باستشارة مختص تغذية لوضع خطة صحية مناسبة).</li>
+    </ul>
+
+    <h2>أسئلة شائعة</h2>
+    <div class="faq-item">
+      <h3>هل ينطبق مؤشر BMI على الرياضيين وكمال الأجسام؟</h3>
+      <p>قد يُظهر المؤشر رقماً مرتفعاً لدى الرياضيين بسبب زيادة الكتلة العضلية وليس الدهون؛ لذا يُعد مؤشراً عاماً يُستكمل بقياس نسبة الدهون ومحيط الخصر.</p>
+    </div>
+    <div class="faq-item">
+      <h3>كيف يتم حساب نطاق الوزن المثالي؟</h3>
+      <p>يُحسب النطاق الصحي بضرب مربع الطول بالمتر في الحد الأدنى للمؤشر الصحي (18.5) والحد الأعلى (24.9).</p>
+    </div>
+  </article>
+
+</div>
+
+<footer>
+  <p>جميع الحقوق محفوظة &copy; 2026 - موقع الأدوات والحاسبات الذكية</p>
+  <p style="margin-top: 0.5rem;">
+    <a href="index.html">حاسبة العمر</a> |
+    <a href="date-diff.html">الفرق بين تاريخين</a> |
+    <a href="gpa.html">حاسبة المعدل</a> |
+    <a href="word-counter.html">عدّاد الكلمات</a> |
+    <a href="bmi.html">حاسبة BMI</a> |
+    <a href="about.html">من نحن</a> |
+    <a href="privacy.html">سياسة الخصوصية</a> |
+    <a href="terms.html">شروط الاستخدام</a> |
+    <a href="contact.html">اتصل بنا</a>
+  </p>
+</footer>
+
+<script>
+  function calculateBMI() {
+    const weight = parseFloat(document.getElementById('weightInput').value);
+    const heightCm = parseFloat(document.getElementById('heightInput').value);
+
+    if (!weight || !heightCm || weight <= 0 || heightCm <= 0) {
+      alert('يرجى إدخال الوزن والطول بشكل صحيح.');
+      return;
+    }
+
+    const heightM = heightCm / 100;
+    const bmi = weight / (heightM * heightM);
+
+    const minIdeal = 18.5 * heightM * heightM;
+    const maxIdeal = 24.9 * heightM * heightM;
+
+    let category = '';
+    let color = '#1e40af';
+    let diffText = 'ضمن النطاق المثالي';
+
+    if (bmi < 18.5) {
+      category = 'نقص في الوزن (نحافة)';
+      color = '#d97706';
+      diffText = `تحتاج لزيادة ${(minIdeal - weight).toFixed(1)} كجم للوصول للحد الصحي`;
+    } else if (bmi < 25) {
+      category = 'وزن مثالي وصحي';
+      color = '#166534';
+    } else if (bmi < 30) {
+      category = 'زيادة في الوزن';
+      color = '#d97706';
+      diffText = `ينصح بخسارة ${(weight - maxIdeal).toFixed(1)} كجم للوصول للحد الصحي`;
+    } else {
+      category = 'سمنة';
+      color = '#dc2626';
+      diffText = `ينصح بخسارة ${(weight - maxIdeal).toFixed(1)} كجم للوصول للحد الصحي`;
+    }
+
+    document.getElementById('bmiValueText').textContent = bmi.toFixed(1);
+    const catEl = document.getElementById('bmiCategoryText');
+    catEl.textContent = 'التصنيف: ' + category;
+    catEl.style.color = color;
+
+    document.getElementById('idealWeightRange').textContent = `${minIdeal.toFixed(1)} - ${maxIdeal.toFixed(1)} كجم`;
+    document.getElementById('weightDiffText').textContent = diffText;
+
+    document.getElementById('bmiResultsBox').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عدّاد الكلمات والأحرف وتنظيف النصوص العربية - أداة مجانية</title>
+  <meta name="description" content="أداة مجانية وسريعة لحساب عدد الكلمات والأحرف والجمل والفقرات وزمن القراءة المتوقع، مع أدوات لتنظيف النصوص وإزالة التشكيل والمسافات الزائدة.">
+  <meta name="keywords" content="عداد الكلمات, حساب عدد الكلمات, عداد الاحرف, ازالة التشكيل, تنظيف النصوص, زمن القراءة">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>عدّاد الكلمات والأحرف وتنظيف النصوص</h1>
+  <p>احسب عدد الكلمات والأحرف والفقرات وزمن القراءة فوراً مع أدوات تنسيق النص العربي</p>
+</header>
+
+<nav>
+  <a href="index.html">حاسبة العمر</a>
+  <a href="date-diff.html">الفرق بين تاريخين</a>
+  <a href="gpa.html">حاسبة المعدل</a>
+  <a href="word-counter.html" class="active">عدّاد الكلمات</a>
+  <a href="bmi.html">حاسبة BMI</a>
+  <a href="about.html">من نحن</a>
+  <a href="privacy.html">سياسة الخصوصية</a>
+  <a href="terms.html">شروط الاستخدام</a>
+  <a href="contact.html">اتصل بنا</a>
+</nav>
+
+<div class="container">
+
+  <main class="card-box">
+    <div class="form-group">
+      <label for="textInput">اكتب أو الصق النص هنا:</label>
+      <textarea id="textInput" rows="8" placeholder="ابدأ الكتابة أو الصق مقالك هنا ليتم الحساب تلقائياً..." oninput="analyzeText()"></textarea>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin-bottom: 1.2rem;">
+      <button type="button" onclick="removeDiacritics()" style="background: #eff6ff; color: #1e40af; border-color: #bfdbfe; font-weight: 600; cursor: pointer;">إزالة التشكيل</button>
+      <button type="button" onclick="cleanSpaces()" style="background: #eff6ff; color: #1e40af; border-color: #bfdbfe; font-weight: 600; cursor: pointer;">إزالة المسافات الزائدة</button>
+      <button type="button" onclick="copyText()" style="background: #dcfce7; color: #166534; border-color: #86efac; font-weight: 600; cursor: pointer;">نسخ النص</button>
+      <button type="button" onclick="clearText()" style="background: #fee2e2; color: #991b1b; border-color: #fecaca; font-weight: 600; cursor: pointer;">مسح الكل</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span>عدد الكلمات</span>
+        <strong id="wordCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>الأحرف (مع المسافات)</span>
+        <strong id="charWithSpaces">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>الأحرف (بدون مسافات)</span>
+        <strong id="charNoSpaces">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>عدد الفقرات</span>
+        <strong id="paragraphCount">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>زمن القراءة المتوقع</span>
+        <strong id="readTime">0 ثانية</strong>
+      </div>
+    </div>
+  </main>
+
+  <div class="related-tools">
+    <h3>أدوات ذات صلة قد تهمك:</h3>
+    <a href="gpa.html">حاسبة المعدل الدراسي</a>
+    <a href="index.html">حاسبة العمر الدقيق</a>
+    <a href="bmi.html">حاسبة مؤشر كتلة الجسم BMI</a>
+  </div>
+
+  <article class="card-box">
+    <h2>أهمية عدّاد الكلمات للكتّاب والطلاب وصنّاع المحتوى</h2>
+    <p>
+      تُعد <strong>أداة عدّاد الكلمات والأحرف</strong> أداة أساسية لكل كاتب محتوى، طالب جامعي، أو مسوّق رقمي؛ فهي تساعدك على الالتزام بالحد الأقصى أو الأدنى المطلوب في الأبحاث الدراسية، المقالات المتوافقة مع محركات البحث (SEO)، أو منشورات منصات التواصل الاجتماعي التي تفرض قيوداً على عدد الأحرف.
+    </p>
+
+    <h2>مزايا إضافية لتنسيق النصوص العربية</h2>
+    <ul>
+      <li><strong>إزالة التشكيل بضغطة زر:</strong> لتنظيف النصوص المنسوخة من الكتب أو المصادر المشكّلة وتسهيل البحث فيها.</li>
+      <li><strong>إزالة المسافات والأسطر الزائدة:</strong> لإصلاح تنسيق الفقرات المبعثرة وجعل النص مرتباً وجاهزاً للنشر.</li>
+      <li><strong>حساب زمن القراءة:</strong> يقدّر الوقت اللازم لقراءة النص بمعدل 200 كلمة في الدقيقة الواحدة.</li>
+    </ul>
+
+    <h2>أسئلة شائعة</h2>
+    <div class="faq-item">
+      <h3>هل يتم حفظ النصوص التي أكتبها في الموقع؟</h3>
+      <p>لا، تتم جميع عمليات التحليل وتنظيف النصوص داخل متصفحك مباشرة دون إرسال أي بيانات إلى الخادم، مما يضمن خصوصية مقالاتك وأبحاثك بنسبة 100%.</p>
+    </div>
+    <div class="faq-item">
+      <h3>كم عدد الكلمات المثالي لمقال متوافق مع SEO؟</h3>
+      <p>يتراوح الطول المثالي للمقالات المعلوماتية عادة بين 600 و1500 كلمة بشرط أن يكون المحتوى مركزاً ومفيداً وخالياً من الحشو.</p>
+    </div>
+  </article>
+
+</div>
+
+<footer>
+  <p>جميع الحقوق محفوظة &copy; 2026 - موقع الأدوات والحاسبات الذكية</p>
+  <p style="margin-top: 0.5rem;">
+    <a href="index.html">حاسبة العمر</a> |
+    <a href="date-diff.html">الفرق بين تاريخين</a> |
+    <a href="gpa.html">حاسبة المعدل</a> |
+    <a href="word-counter.html">عدّاد الكلمات</a> |
+    <a href="bmi.html">حاسبة BMI</a> |
+    <a href="about.html">من نحن</a> |
+    <a href="privacy.html">سياسة الخصوصية</a> |
+    <a href="terms.html">شروط الاستخدام</a> |
+    <a href="contact.html">اتصل بنا</a>
+  </p>
+</footer>
+
+<script>
+  function analyzeText() {
+    const text = document.getElementById('textInput').value;
+    const trimmed = text.trim();
+
+    const words = trimmed ? trimmed.split(/\s+/).length : 0;
+    const charsWithSpaces = text.length;
+    const charsNoSpaces = text.replace(/\s/g, '').length;
+    const paragraphs = trimmed ? trimmed.split(/\n+/).filter(p => p.trim().length > 0).length : 0;
+
+    const totalSeconds = Math.ceil((words / 200) * 60);
+    let readTimeText = '0 ثانية';
+    if (words > 0) {
+      if (totalSeconds < 60) {
+        readTimeText = `${totalSeconds} ثانية`;
+      } else {
+        const mins = Math.ceil(totalSeconds / 60);
+        readTimeText = `${mins} دقيقة`;
+      }
+    }
+
+    document.getElementById('wordCount').textContent = words.toLocaleString('en-US');
+    document.getElementById('charWithSpaces').textContent = charsWithSpaces.toLocaleString('en-US');
+    document.getElementById('charNoSpaces').textContent = charsNoSpaces.toLocaleString('en-US');
+    document.getElementById('paragraphCount').textContent = paragraphs.toLocaleString('en-US');
+    document.getElementById('readTime').textContent = readTimeText;
+  }
+
+  function removeDiacritics() {
+    const el = document.getElementById('textInput');
+    el.value = el.value.replace(/[\u064B-\u065F\u0670]/g, '');
+    analyzeText();
+  }
+
+  function cleanSpaces() {
+    const el = document.getElementById('textInput');
+    el.value = el.value.replace(/[ \t]+/g, ' ').replace(/\n\s*\n/g, '\n\n').trim();
+    analyzeText();
+  }
+
+  function copyText() {
+    const el = document.getElementById('textInput');
+    if (!el.value) return;
+    navigator.clipboard.writeText(el.value);
+    alert('تم نسخ النص إلى الحافظة بنجاح.');
+  }
+
+  function clearText() {
+    document.getElementById('textInput').value = '';
+    analyzeText();
+  }
+</script>
+
+</body>
+</html>
