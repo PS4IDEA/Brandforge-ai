@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة الفرق بين تاريخين - احسب المدة بالسنوات والشهور والأيام</title>
+  <meta name="description" content="أداة مجانية وسريعة لحساب الفرق بين تاريخين بالسنوات والشهور والأيام والأسابيع والساعات، مثالية لحساب مدة العمل والفترات الزمنية والمناسبات.">
+  <meta name="keywords" content="حاسبة الفرق بين تاريخين, حساب المدة بين تاريخين, كم يوم بين تاريخين, حساب مدة الخدمة">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>حاسبة الفرق بين تاريخين</h1>
+  <p>احسب المدة الزمنية الدقيقة بين أي تاريخين بالسنوات والشهور والأيام والأسابيع</p>
+</header>
+
+<nav>
+  <a href="index.html">حاسبة العمر</a>
+  <a href="date-diff.html" class="active">الفرق بين تاريخين</a>
+  <a href="about.html">من نحن</a>
+  <a href="privacy.html">سياسة الخصوصية</a>
+  <a href="terms.html">شروط الاستخدام</a>
+  <a href="contact.html">اتصل بنا</a>
+</nav>
+
+<div class="container">
+
+  <div class="ad-slot">مساحة إعلانية متجاوبة (أعلى الأداة)</div>
+
+  <main class="card-box">
+    <div class="form-group">
+      <label for="startDate">التاريخ الأول (تاريخ البداية):</label>
+      <input type="date" id="startDate">
+    </div>
+
+    <div class="form-group">
+      <label for="endDate">التاريخ الثاني (تاريخ النهاية):</label>
+      <input type="date" id="endDate">
+    </div>
+
+    <button class="btn-primary" onclick="calculateDateDiff()">احسب الفرق بين التاريخين</button>
+
+    <div class="results" id="diffResultsBox">
+      <div class="main-age">
+        <span>المدة الزمنية بين التاريخين هي:</span>
+        <h2 id="exactDiffText">--</h2>
+        <p id="orderNote" style="color: #475569; font-size: 0.95rem;"></p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span>إجمالي الأشهر</span>
+          <strong id="diffMonths">--</strong>
+        </div>
+        <div class="stat-box">
+          <span>إجمالي الأسابيع</span>
+          <strong id="diffWeeks">--</strong>
+        </div>
+        <div class="stat-box">
+          <span>إجمالي الأيام</span>
+          <strong id="diffDays">--</strong>
+        </div>
+        <div class="stat-box">
+          <span>إجمالي الساعات</span>
+          <strong id="diffHours">--</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="related-tools">
+    <h3>أدوات ذات صلة قد تهمك:</h3>
+    <a href="index.html">حاسبة العمر الدقيق</a>
+  </div>
+
+  <div class="ad-slot">مساحة إعلانية متجاوبة (أسفل النتيجة)</div>
+
+  <article class="card-box">
+    <h2>متى تحتاج إلى حاسبة الفرق بين تاريخين؟</h2>
+    <p>
+      تُعد <strong>حاسبة الفرق بين تاريخين</strong> أداة عملية يومية للطلاب والموظفين وأصحاب المشاريع، حيث تتيح معرفة المدة الدقيقة بين تاريخين دون أخطاء يدوية ناتجة عن اختلاف عدد أيام الأشهر أو السنوات الكبيسة.
+    </p>
+    <ul>
+      <li><strong>حساب مدة العمل أو الخدمة:</strong> لمعرفة إجمالي السنوات والشهور والأيام منذ بدء العمل وحتى تاريخ محدد.</li>
+      <li><strong>متابعة المشاريع والخطط الزمنية:</strong> لحساب المدة المتبقية أو المنقضية بين بدء المشروع وموعد التسليم.</li>
+      <li><strong>حساب الفترات الدراسية أو التعاقدية:</strong> لمعرفة طول فترة إجازة أو عقد أو اشتراك بدقة.</li>
+    </ul>
+
+    <h2>طريقة استخدام حاسبة الفرق بين تاريخين</h2>
+    <ol>
+      <li>اختر <strong>التاريخ الأول</strong> (تاريخ البداية) من الحقل الأول.</li>
+      <li>اختر <strong>التاريخ الثاني</strong> (تاريخ النهاية) من الحقل الثاني.</li>
+      <li>اضغط على زر <strong>"احسب الفرق بين التاريخين"</strong> لعرض المدة بالسنوات والشهور والأيام، إضافة إلى إجمالي الأيام والأسابيع والساعات.</li>
+    </ol>
+
+    <h2>أسئلة شائعة</h2>
+    <div class="faq-item">
+      <h3>ماذا يحدث إذا أدخلت التاريخ الأول أحدث من التاريخ الثاني؟</h3>
+      <p>تحسب الأداة الفارق الزمني الموجب بين التاريخين تلقائياً وتوضح لك أن التاريخ الأول جاء بعد التاريخ الثاني.</p>
+    </div>
+    <div class="faq-item">
+      <h3>هل تشمل النتيجة السنوات الكبيسة؟</h3>
+      <p>نعم، يعتمد الحساب على التقويم الميلادي الفعلي للمتصفح الذي يراعي السنوات الكبيسة واختلاف أيام الأشهر تلقائياً.</p>
+    </div>
+  </article>
+
+</div>
+
+<footer>
+  <p>جميع الحقوق محفوظة &copy; 2026 - موقع الأدوات والحاسبات الذكية</p>
+  <p style="margin-top: 0.5rem;">
+    <a href="index.html">حاسبة العمر</a> |
+    <a href="date-diff.html">الفرق بين تاريخين</a> |
+    <a href="about.html">من نحن</a> |
+    <a href="privacy.html">سياسة الخصوصية</a> |
+    <a href="terms.html">شروط الاستخدام</a> |
+    <a href="contact.html">اتصل بنا</a>
+  </p>
+</footer>
+
+<script>
+  const todayObj = new Date();
+  const yyyy = todayObj.getFullYear();
+  const mm = String(todayObj.getMonth() + 1).padStart(2, '0');
+  const dd = String(todayObj.getDate()).padStart(2, '0');
+
+  document.getElementById('startDate').value = `${yyyy}-01-01`;
+  document.getElementById('endDate').value = `${yyyy}-${mm}-${dd}`;
+
+  function calculateDateDiff() {
+    const startVal = document.getElementById('startDate').value;
+    const endVal = document.getElementById('endDate').value;
+
+    if (!startVal || !endVal) {
+      alert('يرجى اختيار التاريخ الأول والتاريخ الثاني معاً.');
+      return;
+    }
+
+    let d1 = new Date(startVal + 'T00:00:00');
+    let d2 = new Date(endVal + 'T00:00:00');
+
+    let swapped = false;
+    if (d1 > d2) {
+      const temp = d1;
+      d1 = d2;
+      d2 = temp;
+      swapped = true;
+    }
+
+    let years = d2.getFullYear() - d1.getFullYear();
+    let months = d2.getMonth() - d1.getMonth();
+    let days = d2.getDate() - d1.getDate();
+
+    if (days < 0) {
+      months--;
+      const prevMonthDays = new Date(d2.getFullYear(), d2.getMonth(), 0).getDate();
+      days += prevMonthDays;
+    }
+
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    const diffMs = d2 - d1;
+    const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const totalWeeks = Math.floor(totalDays / 7);
+    const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+    const totalMonths = (years * 12) + months;
+
+    document.getElementById('exactDiffText').textContent = `${years} سنة و ${months} شهر و ${days} يوم`;
+    document.getElementById('orderNote').textContent = swapped
+      ? 'ملاحظة: التاريخ الأول كان أحدث من التاريخ الثاني، وتم عرض الفارق الزمني بينهما.'
+      : 'تم الحساب بدقة بين تاريخ البداية وتاريخ النهاية.';
+
+    document.getElementById('diffMonths').textContent = totalMonths.toLocaleString('en-US') + ' شهر';
+    document.getElementById('diffWeeks').textContent = totalWeeks.toLocaleString('en-US') + ' أسبوع';
+    document.getElementById('diffDays').textContent = totalDays.toLocaleString('en-US') + ' يوم';
+    document.getElementById('diffHours').textContent = totalHours.toLocaleString('en-US') + ' ساعة';
+
+    document.getElementById('diffResultsBox').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>

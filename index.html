@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة العمر الدقيق بالميلادي والهجري - احسب عمرك باليوم والساعة</title>
+  <meta name="description" content="أداة مجانية وسريعة لحساب العمر الدقيق بالميلادي والهجري بالسنوات والشهور والأيام والساعات، مع معرفة الوقت المتبقي لعيد ميلادك القادم ويوم ميلادك.">
+  <meta name="keywords" content="حساب العمر, حاسبة العمر, حساب العمر بالميلادي, حساب العمر بالهجري, كم عمري, عد تنازلي لعيد الميلاد">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>حاسبة العمر الدقيق بالميلادي والهجري</h1>
+  <p>احسب عمرك بالسنوات والشهور والأيام والساعات واعرف المتبقي لعيد ميلادك القادم</p>
+</header>
+
+<nav>
+  <a href="index.html" class="active">حاسبة العمر</a>
+  <a href="date-diff.html">الفرق بين تاريخين</a>
+  <a href="about.html">من نحن</a>
+  <a href="privacy.html">سياسة الخصوصية</a>
+  <a href="terms.html">شروط الاستخدام</a>
+  <a href="contact.html">اتصل بنا</a>
+</nav>
+
+<div class="container">
+
+  <div class="ad-slot">مساحة إعلانية متجاوبة (أعلى الأداة)</div>
+
+  <main class="card-box">
+    <div class="form-group">
+      <label>اختر تاريخ ميلادك (بالتقويم الميلادي):</label>
+      <div class="date-inputs">
+        <select id="day" aria-label="اليوم"></select>
+        <select id="month" aria-label="الشهر">
+          <option value="1">1 - يناير</option>
+          <option value="2">2 - فبراير</option>
+          <option value="3">3 - مارس</option>
+          <option value="4">4 - أبريل</option>
+          <option value="5">5 - مايو</option>
+          <option value="6">6 - يونيو</option>
+          <option value="7">7 - يوليو</option>
+          <option value="8">8 - أغسطس</option>
+          <option value="9">9 - سبتمبر</option>
+          <option value="10">10 - أكتوبر</option>
+          <option value="11">11 - نوفمبر</option>
+          <option value="12">12 - ديسمبر</option>
+        </select>
+        <select id="year" aria-label="السنة"></select>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="calculateAge()">احسب عمري الآن</button>
+
+    <div class="results" id="resultsBox">
+      <div class="main-age">
+        <span>عمرك الحالي بالتقويم الميلادي هو:</span>
+        <h2 id="exactAgeText">--</h2>
+        <p id="hijriApproxText" style="color: #475569; font-size: 0.95rem;"></p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span>يوم ميلادك في الأسبوع</span>
+          <strong id="birthDayName">--</strong>
+        </div>
+        <div class="stat-box">
+          <span>المتبقي لعيد ميلادك القادم</span>
+          <strong id="nextBirthday">--</strong>
+        </div>
+        <div class="stat-box">
+          <span>عمرك بالشهور</span>
+          <strong id="totalMonths">--</strong>
+        </div>
+        <div class="stat-box">
+          <span>عمرك بالأسابيع</span>
+          <strong id="totalWeeks">--</strong>
+        </div>
+        <div class="stat-box">
+          <span>عمرك بالأيام</span>
+          <strong id="totalDays">--</strong>
+        </div>
+        <div class="stat-box">
+          <span>عمرك بالساعات</span>
+          <strong id="totalHours">--</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="related-tools">
+    <h3>أدوات ذات صلة قد تهمك:</h3>
+    <a href="date-diff.html">حاسبة الفرق بين تاريخين</a>
+  </div>
+
+  <div class="ad-slot">مساحة إعلانية متجاوبة (أسفل النتيجة)</div>
+
+  <article class="card-box">
+    <h2>كيف تعمل حاسبة العمر الإلكتروني؟</h2>
+    <p>
+      تعتمد أداة <strong>حاسبة العمر الدقيق</strong> على خوارزمية زمنية تحسب الفارق الدقيق بين تاريخ ميلادك وتاريخ اليوم الحالي، مع مراعاة عدد أيام كل شهر (28، 29، 30، أو 31 يوماً) والسنوات الكبيسة التي تتكرر كل أربع سنوات، لتمنحك نتيجة دقيقة بالسنوات والشهور والأيام، بالإضافة إلى تحويل عمرك الإجمالي إلى أسابيع وساعات.
+    </p>
+
+    <h2>طريقة استخدام الأداة في 3 خطوات بسيطة</h2>
+    <ol>
+      <li>حدد <strong>يوم الميلاد</strong> من القائمة الأولى.</li>
+      <li>اختر <strong>شهر الميلاد</strong> من القائمة الثانية.</li>
+      <li>حدد <strong>سنة الميلاد</strong> ثم اضغط على زر <strong>"احسب عمري الآن"</strong> لتظهر لك كافة التفاصيل فوراً.</li>
+    </ol>
+
+    <h2>ما الفرق بين حساب العمر بالميلادي وحساب العمر بالهجري؟</h2>
+    <p>
+      يعتمد التقويم الميلادي على دورة الأرض حول الشمس ويبلغ متوسط طول السنة الميلادية <strong>365.25 يوماً</strong>، بينما يعتمد التقويم الهجري على دورة القمر حول الأرض ويبلغ طول السنة الهجرية <strong>354 أو 355 يوماً</strong>. وبسبب هذا الفارق البالغ نحو 11 يوماً في كل عام، يكون عمر الإنسان بالسنوات الهجرية أكبر من عمره بالسنوات الميلادية بنحو سنة كاملة كل 33 عاماً تقريباً.
+    </p>
+
+    <h2>أسئلة شائعة حول حساب العمر</h2>
+    <div class="faq-item">
+      <h3>كيف أحسب عمري يدوياً بدون آلة حاسبة؟</h3>
+      <p>اطرح سنة ميلادك من السنة الحالية، ثم قارن شهر ويوم ميلادك بشهر ويوم اليوم؛ إذا لم يأتِ موعد عيد ميلادك هذا العام بعد، اطرح سنة واحدة من الناتج وأضف الأشهر المتبقية.</p>
+    </div>
+    <div class="faq-item">
+      <h3>هل تحسب الأداة السنوات الكبيسة بدقة؟</h3>
+      <p>نعم، يأخذ النظام في الاعتبار شهر فبراير في السنوات الكبيسة (29 يوماً) لضمان عدم وجود أي خطأ في حساب إجمالي الأيام أو الساعات.</p>
+    </div>
+    <div class="faq-item">
+      <h3>لماذا أحتاج لمعرفة عمري الدقيق بالأيام والشهور؟</h3>
+      <p>تُعد معرفة العمر الدقيق ضرورية عند التقديم للجامعات، الوظائف الحكومية والعسكرية، معاملات السفر والتأشيرات، أو لتحديد السن القانوني للتسجيل في المدارس.</p>
+    </div>
+  </article>
+
+</div>
+
+<footer>
+  <p>جميع الحقوق محفوظة &copy; 2026 - موقع الأدوات والحاسبات الذكية</p>
+  <p style="margin-top: 0.5rem;">
+    <a href="index.html">حاسبة العمر</a> |
+    <a href="date-diff.html">الفرق بين تاريخين</a> |
+    <a href="about.html">من نحن</a> |
+    <a href="privacy.html">سياسة الخصوصية</a> |
+    <a href="terms.html">شروط الاستخدام</a> |
+    <a href="contact.html">اتصل بنا</a>
+  </p>
+</footer>
+
+<script>
+  const daySelect = document.getElementById('day');
+  const yearSelect = document.getElementById('year');
+  const currentYear = new Date().getFullYear();
+
+  for (let d = 1; d <= 31; d++) {
+    const opt = document.createElement('option');
+    opt.value = d;
+    opt.textContent = d;
+    daySelect.appendChild(opt);
+  }
+
+  for (let y = currentYear; y >= 1930; y--) {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y;
+    if (y === 2000) opt.selected = true;
+    yearSelect.appendChild(opt);
+  }
+
+  function calculateAge() {
+    const day = parseInt(document.getElementById('day').value);
+    const month = parseInt(document.getElementById('month').value) - 1;
+    const year = parseInt(document.getElementById('year').value);
+
+    const birthDate = new Date(year, month, day);
+    const today = new Date();
+
+    if (birthDate > today) {
+      alert('يرجى اختيار تاريخ ميلاد صحيح في الماضي.');
+      return;
+    }
+
+    let years = today.getFullYear() - birthDate.getFullYear();
+    let months = today.getMonth() - birthDate.getMonth();
+    let days = today.getDate() - birthDate.getDate();
+
+    if (days < 0) {
+      months--;
+      const prevMonthDays = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      days += prevMonthDays;
+    }
+
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    const diffMs = today - birthDate;
+    const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const totalWeeks = Math.floor(totalDays / 7);
+    const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+    const totalMonths = (years * 12) + months;
+
+    const hijriTotalYears = totalDays / 354.367;
+    const hijriYears = Math.floor(hijriTotalYears);
+    const hijriMonths = Math.floor((hijriTotalYears - hijriYears) * 12);
+
+    const arabicDays = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    const birthDayName = arabicDays[birthDate.getDay()];
+
+    let nextBday = new Date(today.getFullYear(), month, day);
+    if (nextBday < new Date(today.getFullYear(), today.getMonth(), today.getDate())) {
+      nextBday.setFullYear(today.getFullYear() + 1);
+    }
+    const diffNextBday = Math.ceil((nextBday - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / (1000 * 60 * 60 * 24));
+    const nextBdayText = diffNextBday === 0 ? 'اليوم هو عيد ميلادك!' : `${diffNextBday} يوماً`;
+
+    document.getElementById('exactAgeText').textContent = `${years} سنة و ${months} شهر و ${days} يوم`;
+    document.getElementById('hijriApproxText').textContent = `عمرك بالتقويم الهجري (تقريباً): ${hijriYears} سنة هجرية و ${hijriMonths} شهر`;
+    document.getElementById('birthDayName').textContent = `يوم ${birthDayName}`;
+    document.getElementById('nextBirthday').textContent = nextBdayText;
+    document.getElementById('totalMonths').textContent = totalMonths.toLocaleString('en-US') + ' شهر';
+    document.getElementById('totalWeeks').textContent = totalWeeks.toLocaleString('en-US') + ' أسبوع';
+    document.getElementById('totalDays').textContent = totalDays.toLocaleString('en-US') + ' يوم';
+    document.getElementById('totalHours').textContent = totalHours.toLocaleString('en-US') + ' ساعة';
+
+    document.getElementById('resultsBox').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
